@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>锦鲤争王 · 逐浪跃龙门</title>
+<!doctype html><html lang="zh"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>锦鲤争霸 · 逐浪跃龙门</title>
 <style>
 *{box-sizing:border-box;touch-action:none;user-select:none}body{margin:0;background:#b3e3df;color:#103f45;font: bold 16px system-ui;overflow:hidden}canvas,main,#hud{position:fixed;inset:0;width:100%;height:100%}main{display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:5vh 8px 4vh;text-align:center;background:linear-gradient(#f6f9e9df,transparent 39%,transparent 55%,#f7faedee 99%);text-shadow:0 2px 6px #fff9}h1{font:900 clamp(36px,9vmin,94px) STKaiti,KaiTi,serif;letter-spacing:.1em;margin:6px 0;color:#113740}small{letter-spacing:.27em;color:#ac361d}button{cursor:pointer;font:inherit;border:none;color:white;border-radius:32px;background:#15454deb;padding:8px 14px}#go{background:linear-gradient(#e34f27,#b62814);color:#fff5ce;padding:12px 52px;box-shadow:0 3px #862617,0 7px 22px #48201335;font-size:20px}button:active{transform:translateY(2px)}p{font-size:clamp(13px,2vmin,18px);line-height:1.65;margin:8px 0 14px}#hud{pointer-events:none;padding:14px;display:flex;align-items:flex-start;justify-content:space-between}b,#pause,#board{background:#102f40df;color:white;padding:7px 13px;border-radius:16px;font-size:14px;line-height:1.65;display:block;white-space:pre;margin-bottom:5px}#pause{pointer-events:auto;position:absolute;bottom:12px;left:14px}#board{margin-top:6px}#target,#stats{color:#ffe294}#msg{position:absolute;bottom:6%;width:100%;left:0;text-align:center;color:white;text-shadow:0 1px 4px #062833,0 1px 4px #062833} [hidden]{display:none!important}#shop{margin-top:19px;font-size:13px}#shop button,#skin{font-size:13px;padding:7px 11px}#skin{background:#fff9e4c9;color:#103f45;border:1px solid #103f4555}#shop button:disabled{color:#33555b;background:#d4ebe5;cursor:default}#bank{margin-right:8px;color:#964811}
 @media(max-width:540px){#hud{padding:9px 6px}b,#pause,#board{padding:5px 9px;font-size:12px}#shop button,#shop{font-size:11px;padding:6px 4px}#msg{font-size:13px}#sub{font-size:14px}}
@@ -65,7 +65,7 @@ body:has(#inspect:not([hidden])) #water{background:radial-gradient(ellipse at ce
 @media(max-width:600px){#inspect #spin,#inspect #backList{font-size:12px;padding:7px 9px}#inspect h2{font-size:26px}#inspect header{top:12px}#features button{margin:7px 2px 0;padding:7px 12px}}
 @media(max-height:500px){#inspect header{top:3px}#origin{display:none}#trait{font-size:12px}#features button{margin-top:4px;padding:5px 12px}}
 </style>
-<section id="loading"><div id="swirl"></div><h2>锦鲤争王</h2><div id="loadText" role="status">正在打开荷塘…</div><button hidden id="again">重新加载</button><noscript>请启用 JavaScript 后重新打开。</noscript></section>
+<section id="loading"><div id="swirl"></div><h2>锦鲤争霸</h2><div id="loadText" role="status">正在打开荷塘…</div><button hidden id="again">重新加载</button><noscript>请启用 JavaScript 后重新打开。</noscript></section>
 <script>
 (()=>{
 const q=id=>document.getElementById(id)
@@ -78,7 +78,7 @@ setTimeout(()=>{if(!failed&&!q("loading").hidden){q("loadText").textContent="网
 </script>
 <canvas id="water"></canvas><canvas id="ink"></canvas>
 <div id="hud" hidden><section><b id="time"></b><b id="stats"></b></section><section><b id="target"></b><div id="board"></div></section><button id="pause">Ⅱ 暂停</button><div id="msg"></div></div>
-<main><header><small>鱼 跃 龙 门　 /　 KOI RUSH　Ⅻ</small><h1>锦鲤争王</h1><div id="sub">鱼跃龙门</div><button id="bookOpen">龙门图鉴</button></header><footer><label id="identity">昵称 <input autocomplete="off" maxlength="12" id="nick" placeholder="输入名字" /></label> <button id="skin"></button><p id="tips">迎面相撞大鱼胜，咬尾会弹开，抢鳞升级<br>移动转向　·　莲花冲刺　·　金蟾聚鱼</p><button id="go">跃入荷塘</button><div id="shop"><span id="bank"></span><button></button> <button></button> <button></button></div></footer></main>
+<main><header><small>鱼 跃 龙 门　 /　 KOI RUSH　Ⅻ</small><h1>锦鲤争霸</h1><div id="sub">鱼跃龙门</div><button id="bookOpen">龙门图鉴</button></header><footer><label id="identity">昵称 <input autocomplete="off" maxlength="12" id="nick" placeholder="输入名字" /></label> <button id="skin"></button><p id="tips">迎面相撞大鱼胜，咬尾会弹开，抢鳞升级<br>移动转向　·　莲花冲刺　·　金蟾聚鱼</p><button id="go">跃入荷塘</button><div id="shop"><span id="bank"></span><button></button> <button></button> <button></button></div></footer></main>
 <section id="book" hidden role="dialog" aria-label="龙门图鉴">
 <div id="shelf"><h2>龙门图鉴</h2><button id="leave">返回</button>
 <nav><button id="earlier">上卷</button><div id="volume"></div><button id="later">下卷</button></nav>
